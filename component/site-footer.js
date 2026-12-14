@@ -10,10 +10,10 @@
           </div>
           <div class="footer-grid-info">
             <h4 style="color: white">公司-濾網事業部</h4>
-            <p>基隆市七堵區俊賢路27號6樓</p>
+            <p>基隆市七堵區建國南路五之一號3樓</p>
             <p class="phone">
               電話：<a href="tel:02-2455-1552" style="color: inherit; text-decoration: none;">02-2455-1552</a><br>
-              傳真：02-2468-0749
+              傳真：02-2424-5285
             </p>
           </div>
           <div class="footer-grid-info">
@@ -22,6 +22,13 @@
             <p class="phone">
               電話：<a href="tel:02-2455-1552" style="color: inherit; text-decoration: none;">02-2455-1552</a><br>
               傳真：02-2468-0749
+            </p>
+          </div>
+          <div class="footer-grid-info">
+            <h4 style="color: white">衢州台纖濾材有限公司</h4>
+            <p>衢州市浙江大道30號</p>
+            <p class="phone">
+              電話：<a href="tel:13125839580" style="color: inherit; text-decoration: none;">13125839580</a>
             </p>
           </div>
         </div>
