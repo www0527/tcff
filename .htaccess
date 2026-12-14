@@ -1,0 +1,10 @@
+<IfModule mod_headers.c>
+  # 頁面、資料、程式：每次用 ETag 向伺服器確認，沒改過回 304
+  <FilesMatch "\.(html?|json|js|css|xml|txt)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  # 圖片與字型：改內容時換檔名，故可長期快取（30 天）
+  <FilesMatch "\.(webp|png|jpe?g|gif|svg|ico|woff2?|ttf|otf|eot)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+</IfModule>
