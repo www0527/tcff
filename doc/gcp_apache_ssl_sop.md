@@ -82,6 +82,54 @@ sudo certbot renew --dry-run
 
 ---
 
+## 步驟五：快取標頭與存取限制
+
+> *最後更新：2026-12-14T13:32:36+08:00*
+
+網站根目錄是 `/var/www/tcff`，在 VM 上用 `git pull` 部署。快取規則寫在 repo 的 `.htaccess`。Ubuntu 預設的 `apache2.conf` 對 `/var/www/` 設 `AllowOverride None`，`.htaccess` 會被整個忽略，所以要另外開放。
+
+1. 只對網站目錄開放 `.htaccess` 的 `FileInfo` 權限（`Header` 指令需要），不改 `apache2.conf`：
+   ```bash
+   printf '<Directory /var/www/tcff>\n  AllowOverride FileInfo\n</Directory>\n' | sudo tee /etc/apache2/conf-available/tcff-htaccess.conf
+   sudo a2enconf tcff-htaccess
+   sudo a2enmod headers
+   ```
+2. 擋掉不該公開的目錄。網站目錄就是 git 工作目錄，沒擋的話任何人都能下載 `.git` 取得完整原始碼與歷史：
+   ```bash
+   sudo tee /etc/apache2/conf-available/tcff-deny.conf >/dev/null <<'EOF'
+   <DirectoryMatch "^/var/www/tcff/(\.git|\.idea|\.claude|\.github|ORGINAL|doc|scripts)(/|$)">
+     Require all denied
+   </DirectoryMatch>
+   <Files ".gitignore">
+     Require all denied
+   </Files>
+   EOF
+   sudo a2enconf tcff-deny
+   ```
+3. 檢查語法並重新載入：
+   ```bash
+   sudo apache2ctl configtest && sudo systemctl reload apache2
+   ```
+4. 在本機確認：
+   * `bash scripts/check-cache-headers.sh` 應顯示「全部符合」：頁面、CSS、JS 為 `no-cache`，圖片為 `max-age=2592000`。
+   * `curl -s -o /dev/null -w '%{http_code}\n' https://www.tcffilter.com/.git/HEAD` 應為 `403`。
+
+設定出錯、網站回 500 時，停用對應設定即可還原：`sudo a2disconf tcff-htaccess`（或 `tcff-deny`），再執行 `sudo systemctl reload apache2`。
+
+### 部署前更新 CSS／JS 版本號
+
+頁面引用 CSS、JS 時帶有 `?v=<內容雜湊>`，內容一變網址就換，瀏覽器不會沿用舊檔。改過 `css/`、`js/`、`component/` 底下的檔案後，commit 前先執行：
+
+```bash
+bash scripts/asset-version.sh          # 更新 7 個頁面的版本號
+bash scripts/asset-version.sh --check  # 只檢查，結束碼 0 表示都是最新
+```
+
+> [!NOTE]
+> 在 Windows 執行後，若 7 個頁面的版本號全部改變，通常是舊 clone 的 CSS／JS 仍是 CRLF 換行。先丟棄這些變更，再重新 checkout 這些檔案，或確認 `core.autocrlf` 的設定。
+
+---
+
 ## 結語
 
 完成上述所有步驟後，請開啟瀏覽器並輸入 `https://您的網域`。只要網址列左側出現了**鎖頭圖示**，就代表網站的 SSL 安全加密已經大功告成！
