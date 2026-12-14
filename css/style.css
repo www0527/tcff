@@ -2210,6 +2210,45 @@ figure.effect-apollo:hover p {
 }
 
 
+/*-- Certificate --*/
+.cert-img {
+    width: 100%;
+    height: auto;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.cert-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1em;
+}
+
+.cert-list li {
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+    color: #313131;
+}
+
+.cert-list li span {
+    display: inline-block;
+    min-width: 5em;
+    margin-right: 1em;
+    color: #ff3a5f;
+    font-weight: 600;
+}
+
+.cert-note a {
+    color: #337ab7;
+}
+
+@media (max-width: 991px) {
+    .cert-info {
+        margin-top: 1.5em;
+    }
+}
+
 /*-- //contact --*/
 /*-- about --*/
 .agileits-top-heading {
