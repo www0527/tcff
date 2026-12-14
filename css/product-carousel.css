@@ -79,3 +79,78 @@
         object-fit: cover;
     }
 }
+
+/* 文案分段切換：所有段落疊在同一格，容器高度取最高者，切換時不跳動 */
+.text-slider.is-enhanced {
+    display: grid;
+}
+
+.text-slider.is-enhanced .text-slide {
+    grid-area: 1 / 1;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.text-slider.is-enhanced .text-slide.is-active {
+    visibility: visible;
+    opacity: 1;
+}
+
+.text-slider.is-enhanced .text-slider-nav {
+    grid-area: 2 / 1;
+}
+
+.mail-grid-left h4.text-slide-title {
+    color: #ff3a5f;
+    font-size: 1.1em;
+    font-weight: 700;
+    text-transform: none;
+    margin: 0 0 1em 0;
+}
+
+.text-slide-list {
+    color: #3f49a1;
+    font-size: .875em;
+    line-height: 1.8em;
+    padding-left: 1.5em;
+    margin: 1em 0;
+}
+
+.text-slide-list li {
+    margin-bottom: .5em;
+}
+
+.text-slide-list a {
+    color: #ff3a5f;
+    text-decoration: none;
+}
+
+.text-slider-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 1.5em;
+}
+
+.text-slider-arrow {
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border: 2px solid #ff3a5f;
+    border-radius: 50%;
+    background: #fff;
+    color: #ff3a5f;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.text-slider-arrow:hover,
+.text-slider-arrow:focus {
+    background: #ff3a5f;
+    color: #fff;
+    outline: none;
+}
+
