@@ -121,6 +121,11 @@
     margin-bottom: .5em;
 }
 
+.text-slide-list a {
+    color: #ff3a5f;
+    text-decoration: none;
+}
+
 .text-slider-nav {
     display: flex;
     align-items: center;
